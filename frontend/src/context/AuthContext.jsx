@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import Swal from 'sweetalert2';
 
 export const AuthContext = createContext();
 
@@ -25,6 +26,13 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     localStorage.removeItem('user');
     localStorage.removeItem('token');
+    Swal.fire({
+          icon: 'success',
+          title: 'Berhasil!',
+          text: 'User berhasil logout',
+          timer: 1500,
+          showConfirmButton: false
+      }); 
   };
 
   return (
